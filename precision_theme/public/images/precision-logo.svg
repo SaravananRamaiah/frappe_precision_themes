@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48"
+     role="img" aria-labelledby="cb-logo-title">
+  <title id="cb-logo-title">Corporate Blue ERP</title>
+
+  <!-- Mark: institution glyph on the navy chip, same navy as the desk sidebar. -->
+  <rect x="0" y="2" width="44" height="44" rx="10" fill="#123B67"/>
+  <g fill="#FFFFFF">
+    <path d="M9 22.5 L22 12 L35 22.5 Z"/>
+    <rect x="13.4" y="24.6" width="3.2" height="9"/>
+    <rect x="20.4" y="24.6" width="3.2" height="9"/>
+    <rect x="27.4" y="24.6" width="3.2" height="9"/>
+    <rect x="11" y="34.4" width="22" height="3" rx="1.2"/>
+  </g>
+
+  <!-- Wordmark. Inter is what the Frappe desk already loads; the rest of the
+       stack is a fallback for print and for e-mail clients. -->
+  <text x="56" y="23.5"
+        font-family="Inter, 'Segoe UI', Arial, sans-serif"
+        font-size="16" font-weight="700" letter-spacing="0.4" fill="#123B67">CORPORATE</text>
+  <text x="56" y="38.5"
+        font-family="Inter, 'Segoe UI', Arial, sans-serif"
+        font-size="11.5" font-weight="700" letter-spacing="1.7" fill="#1769AA">BLUE ERP</text>
+</svg>

@@ -1,0 +1,541 @@
+/* =====================================================
+   PRECISION THEMES - ERPNEXT 16
+
+   Three selectable desk themes, in one app:
+
+     Corporate Blue   [data-theme="precision-blue"]
+     Charcoal Light   [data-theme="precision-charcoal-light"]
+     Charcoal Night   [data-theme="precision-charcoal-night"]
+
+   Nothing applies until a user picks one. Frappe Light and
+   Timeless Night are left exactly as they ship.
+
+   HOW THIS FILE IS PUT TOGETHER
+
+   1. One palette block per theme, defining a shared --pt-*
+      vocabulary. This is the only place colours appear.
+   2. One mapping block translating --pt-* into the Frappe
+      semantic tokens, written once for all three.
+   3. Component rules, also written once, keyed on the
+      [data-theme^="precision-"] prefix the three tokens share.
+
+   That prefix is why the tokens are namespaced: it lets every
+   rule below be stated a single time instead of three.
+
+   TWO SELECTORS ON EACH BLOCK, DELIBERATELY
+
+     [data-theme="..."]        matches the preview tile in the
+         Switch Theme dialog, a plain <div> carrying the
+         attribute, not :root
+     :root[data-theme="..."]   (0,2,0) outranks the :root block
+         in frappe's css_variables.scss outright, so the themes
+         do not depend on load order
+
+   A token may not contain a space: frappe builds the preview
+   tile with an unquoted attribute, <div data-theme=${name}>.
+   And desk.html renders the stored label through .lower(), so
+   each label must lowercase to exactly its token. See
+   precision_theme/theme.py.
+
+   v16 NOTE
+
+   There is no .navbar, no .standard-sidebar and no
+   .dashboard-widget-box in this version, and the login page
+   carries no .for-login class. The live equivalents are
+   .body-sidebar and .widget / .frappe-card. Verified against
+   the running DOM on list, form and workspace views.
+   ===================================================== */
+
+/* ============ PALETTES ============ */
+
+/* ---- Corporate Blue ---- */
+[data-theme="precision-blue"],
+:root[data-theme="precision-blue"] {
+	--pt-primary: #1769aa;
+	--pt-primary-hover: #0f528a;
+	--pt-primary-text: #1769aa; /* 5.8:1 on white -- safe as text */
+	--pt-primary-ink: #ffffff; /* 5.8:1 on the primary -- safe on fills */
+
+	--pt-bg: #f4f7fb;
+	--pt-surface: #ffffff;
+	--pt-rail: #123b67;
+
+	--pt-text: #172b45;
+	--pt-text-muted: #64748b; /* 4.8:1 on white */
+	--pt-heading: #123b67;
+
+	--pt-border: #dce4ed;
+	--pt-border-strong: #c7d3e2;
+	--pt-hover: #f0f6fc;
+	--pt-subtle: #eaf2fa;
+
+	--pt-shadow: 0 2px 8px rgba(18, 59, 103, 0.07);
+	--pt-scroll-thumb: #b7c9dc;
+
+	/* A light pill on the navy rail: #123B67 on #DCEBFA is 10.4:1. */
+	--pt-rail-select-bg: #dcebfa;
+	--pt-rail-select-ink: #123b67;
+
+	--pt-focus-ring: rgba(23, 105, 170, 0.18);
+
+	/* #3988D1 is only 3.7:1 on white -- it fails AA for text, so the
+	   light accent is confined to borders and focus edges, where the
+	   3:1 bar for non-text contrast applies. */
+	--pt-accent-edge: #3988d1;
+}
+
+/* ---- Charcoal Light ---- */
+[data-theme="precision-charcoal-light"],
+:root[data-theme="precision-charcoal-light"] {
+	--pt-primary: #e98220;
+	--pt-primary-hover: #d4731a;
+
+	/* #E98220 on white is 2.7:1 -- it fails AA for text AND the 3:1
+	   large-text bar, so it can be a fill but never a text colour
+	   here. Two derived values the palette does not list:
+	     --pt-primary-text  #B4600F on white ..... 4.5:1
+	     --pt-primary-ink   #292929 on #E98220 ... 5.3:1
+	   White on the orange would have been 2.7:1, which is why
+	   primary buttons take dark ink rather than the usual white. */
+	--pt-primary-text: #b4600f;
+	--pt-primary-ink: #292929;
+
+	--pt-bg: #f5f5f5;
+	--pt-surface: #ffffff;
+	--pt-rail: #292929; /* white on it: 14.5:1 */
+
+	--pt-text: #292929;
+	--pt-text-muted: #6b6b6b; /* 4.9:1 on #F5F5F5 */
+	--pt-heading: #292929;
+
+	--pt-border: #e2e2e2;
+	--pt-border-strong: #d4d4d4;
+	--pt-hover: #fff0df;
+	--pt-subtle: #f0f0f0;
+
+	--pt-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	--pt-scroll-thumb: #c4c4c4;
+
+	--pt-rail-select-bg: #e98220;
+	--pt-rail-select-ink: #292929;
+
+	--pt-focus-ring: rgba(233, 130, 32, 0.2);
+	--pt-accent-edge: #e98220;
+}
+
+/* ---- Charcoal Night ---- */
+[data-theme="precision-charcoal-night"],
+:root[data-theme="precision-charcoal-night"] {
+	--pt-primary: #f59a32;
+	--pt-primary-hover: #ffad4d;
+
+	/* On #1F2022 the orange reaches 7.4:1, so here it is safe as a
+	   text colour and no darkened variant is needed. */
+	--pt-primary-text: #f59a32;
+	--pt-primary-ink: #1f2022; /* 7.4:1 on the primary */
+
+	--pt-bg: #1f2022;
+	--pt-surface: #2b2d30;
+	--pt-rail: #191a1c; /* white on it: 17.4:1 */
+
+	--pt-text: #f2f2f2; /* 14.6:1 on the background */
+	--pt-text-muted: #a8a8a8; /* 6.9:1 on the background */
+	--pt-heading: #f2f2f2;
+
+	--pt-border: #414347;
+	--pt-border-strong: #4c4e53;
+	--pt-hover: #403225;
+	--pt-subtle: #313438;
+
+	--pt-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	--pt-scroll-thumb: #4c4e53;
+
+	--pt-rail-select-bg: #f59a32;
+	--pt-rail-select-ink: #1f2022;
+
+	--pt-focus-ring: rgba(245, 154, 50, 0.25);
+	--pt-accent-edge: #f59a32;
+}
+
+/* ============ FRAPPE TOKEN MAPPING ============ */
+
+[data-theme^="precision-"],
+:root[data-theme^="precision-"] {
+	--primary: var(--pt-primary);
+	--primary-color: var(--pt-primary);
+	--brand-color: var(--pt-primary);
+	--btn-primary: var(--pt-primary);
+
+	--text-color: var(--pt-text);
+	--heading-color: var(--pt-heading);
+	--text-muted: var(--pt-text-muted);
+	--text-light: var(--pt-text-muted);
+
+	--bg-color: var(--pt-bg);
+	--fg-color: var(--pt-surface);
+	--card-bg: var(--pt-surface);
+	--modal-bg: var(--pt-surface);
+	--popover-bg: var(--pt-surface);
+	--toast-bg: var(--pt-surface);
+
+	--border-color: var(--pt-border);
+	--dark-border-color: var(--pt-border-strong);
+	--table-border-color: var(--pt-border);
+	--btn-group-border-color: var(--pt-border-strong);
+
+	--subtle-accent: var(--pt-subtle);
+	--subtle-fg: var(--pt-subtle);
+	--fg-hover-color: var(--pt-hover);
+	--highlight-color: var(--pt-hover);
+	--sidebar-select-color: var(--pt-hover);
+
+	--control-bg: var(--pt-subtle);
+	--control-bg-on-gray: var(--pt-border);
+	--disabled-control-bg: var(--pt-subtle);
+	--btn-default-bg: var(--pt-subtle);
+	--btn-default-hover-bg: var(--pt-hover);
+	--awesomebar-focus-bg: var(--pt-surface);
+	--awesomplete-hover-bg: var(--pt-hover);
+
+	--scrollbar-thumb-color: var(--pt-scroll-thumb);
+	--scrollbar-track-color: var(--pt-subtle);
+
+	--checkbox-focus-shadow: 0 0 0 2px var(--pt-focus-ring);
+	--highlight-shadow: 1px 1px 10px var(--pt-hover), 0px 0px 4px var(--pt-primary);
+}
+
+/* Charcoal Night is a dark appearance, but Frappe only flips its own
+   dark rules on [data-theme="dark"]. These are the few that would
+   otherwise stay light under a dark palette. */
+:root[data-theme="precision-charcoal-night"] {
+	--icon-stroke: #c7c7c7;
+	--code-block-bg: #191a1c;
+	--code-block-text: #c7c7c7;
+	--shadow-inset: inset 0px -1px 0px var(--pt-border);
+}
+
+/* ============ GLOBAL ============ */
+
+:root[data-theme^="precision-"] body {
+	background-color: var(--pt-bg);
+	color: var(--pt-text);
+	font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+:root[data-theme^="precision-"] .layout-main-section,
+:root[data-theme^="precision-"] .layout-side-section {
+	background-color: var(--pt-bg);
+}
+
+/* ============ CHROME: .body-sidebar ============
+
+   v16 has no top navigation bar. The desk chrome is a left rail,
+   50px collapsed and 220px expanded, and it is dark in all three
+   themes -- it is the brand surface, not a light/dark surface.
+
+   Its background comes from --surface-menu-bar, which is deliberately
+   NOT repainted: that token also backs the Settings dialog's left
+   pane, whose labels sit outside this subtree and are dark.
+   Repainting it would make that pane unreadable. The element is
+   restyled instead, which keeps the blast radius on the rail. */
+
+:root[data-theme^="precision-"] .body-sidebar {
+	background-color: var(--pt-rail);
+	border-right: 1px solid rgba(255, 255, 255, 0.07);
+	color: #ffffff;
+
+	/* Rail labels are painted from the --ink-gray-* ramp, and some of
+	   those declarations carry !important (frappe sidebar.scss:345,
+	   :380). Re-pointing the tokens inside the rail beats !important
+	   at the source, so nothing here needs one of its own. */
+	--ink-gray-4: rgba(255, 255, 255, 0.55);
+	--ink-gray-5: rgba(255, 255, 255, 0.73);
+	--ink-gray-6: rgba(255, 255, 255, 0.86);
+	--ink-gray-7: rgba(255, 255, 255, 0.9);
+	--ink-gray-8: #ffffff;
+	--ink-gray-9: #ffffff;
+
+	--icon-stroke: rgba(255, 255, 255, 0.85);
+
+	--sidebar-hover-color: rgba(255, 255, 255, 0.09);
+	--sidebar-active-color: rgba(255, 255, 255, 0.16);
+	--sidebar-select-color: rgba(255, 255, 255, 0.11);
+	--divider-color: rgba(255, 255, 255, 0.13);
+	--sidebar-border-color: rgba(255, 255, 255, 0.07);
+
+	/* chip behind the workspace glyph (frappe sidebar_header.scss:14) */
+	--surface-gray-3: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme^="precision-"] .body-sidebar a,
+:root[data-theme^="precision-"] .body-sidebar .sidebar-item-label {
+	color: #ffffff;
+}
+
+:root[data-theme^="precision-"] .body-sidebar a:hover {
+	color: var(--pt-primary);
+}
+
+/* Panels popping out of the rail are painted on the card surface, so
+   the light-on-dark treatment above has to be handed back or they
+   render light-on-light. Handed back to variables, not fixed greys,
+   so this follows whichever theme is active. */
+:root[data-theme^="precision-"] .body-sidebar .dropdown-menu,
+:root[data-theme^="precision-"] .body-sidebar .popover,
+:root[data-theme^="precision-"] .body-sidebar .awesomplete > ul {
+	--ink-gray-4: var(--pt-text-muted);
+	--ink-gray-5: var(--pt-text-muted);
+	--ink-gray-6: var(--pt-text);
+	--ink-gray-7: var(--pt-text);
+	--ink-gray-8: var(--pt-text);
+	--ink-gray-9: var(--pt-text);
+	--icon-stroke: var(--pt-text-muted);
+	--surface-gray-3: var(--pt-border);
+
+	background-color: var(--pt-surface);
+	color: var(--pt-text);
+}
+
+:root[data-theme^="precision-"] .body-sidebar .dropdown-menu a,
+:root[data-theme^="precision-"] .body-sidebar .dropdown-menu .dropdown-item,
+:root[data-theme^="precision-"] .body-sidebar .popover a {
+	color: var(--pt-text);
+}
+
+/* The rail's search box sits on a dark field, so the shared input
+   styling further down would draw a border nobody can see. */
+:root[data-theme^="precision-"] .body-sidebar input {
+	background-color: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 255, 255, 0.16);
+	color: #ffffff;
+}
+
+:root[data-theme^="precision-"] .body-sidebar input::placeholder {
+	color: rgba(255, 255, 255, 0.58);
+}
+
+/* The logo is whatever the site uploaded. A dark mark on a dark rail
+   disappears; lifting it is the most that can be done without
+   knowing it. */
+:root[data-theme^="precision-"] .sidebar-header .sidebar-item-icon img {
+	filter: brightness(1.08);
+}
+
+/* ============ SIDEBAR ITEMS ============ */
+
+:root[data-theme^="precision-"] .standard-sidebar-item {
+	border-radius: 7px;
+	margin: 3px 5px;
+}
+
+:root[data-theme^="precision-"] .standard-sidebar-item:hover {
+	background-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme^="precision-"] .standard-sidebar-item.selected {
+	background-color: var(--pt-rail-select-bg);
+	font-weight: 600;
+}
+
+:root[data-theme^="precision-"] .standard-sidebar-item.selected,
+:root[data-theme^="precision-"] .standard-sidebar-item.selected a,
+:root[data-theme^="precision-"] .standard-sidebar-item.selected .sidebar-item-label {
+	color: var(--pt-rail-select-ink);
+}
+
+/* ============ PAGE HEAD ============ */
+
+:root[data-theme^="precision-"] .page-head {
+	background-color: var(--pt-surface);
+	border-bottom: 1px solid var(--pt-border);
+}
+
+:root[data-theme^="precision-"] .page-title {
+	color: var(--pt-heading);
+	font-weight: 650;
+}
+
+/* ============ BUTTONS ============ */
+
+:root[data-theme^="precision-"] .btn-primary {
+	background-color: var(--pt-primary);
+	border-color: var(--pt-primary);
+	color: var(--pt-primary-ink);
+	border-radius: 7px;
+	font-weight: 600;
+}
+
+:root[data-theme^="precision-"] .btn-primary:hover,
+:root[data-theme^="precision-"] .btn-primary:focus {
+	background-color: var(--pt-primary-hover);
+	border-color: var(--pt-primary-hover);
+	color: var(--pt-primary-ink);
+}
+
+:root[data-theme^="precision-"] .btn-default {
+	background-color: var(--pt-surface);
+	border-color: var(--pt-border);
+	color: var(--pt-text);
+	border-radius: 7px;
+}
+
+:root[data-theme^="precision-"] .btn-default:hover {
+	background-color: var(--pt-hover);
+	border-color: var(--pt-accent-edge);
+}
+
+/* ============ INPUTS ============ */
+
+:root[data-theme^="precision-"] .form-control,
+:root[data-theme^="precision-"] input,
+:root[data-theme^="precision-"] select,
+:root[data-theme^="precision-"] textarea {
+	border-color: var(--pt-border);
+	border-radius: 6px;
+}
+
+:root[data-theme^="precision-"] .form-control:focus,
+:root[data-theme^="precision-"] input:focus,
+:root[data-theme^="precision-"] select:focus,
+:root[data-theme^="precision-"] textarea:focus {
+	border-color: var(--pt-accent-edge);
+	box-shadow: 0 0 0 2px var(--pt-focus-ring);
+}
+
+/* ============ CARDS AND WIDGETS ============ */
+
+:root[data-theme^="precision-"] .widget,
+:root[data-theme^="precision-"] .frappe-card {
+	background-color: var(--pt-surface);
+	border: 1px solid var(--pt-border);
+	border-radius: 9px;
+	box-shadow: var(--pt-shadow);
+}
+
+/* ============ LIST VIEW ============ */
+
+:root[data-theme^="precision-"] .list-row-container {
+	border-bottom: 1px solid var(--pt-border);
+}
+
+:root[data-theme^="precision-"] .list-row-container:hover {
+	background-color: var(--pt-hover);
+}
+
+:root[data-theme^="precision-"] .list-row-head {
+	background-color: var(--pt-subtle);
+	color: var(--pt-heading);
+	font-weight: 600;
+}
+
+/* ============ FORM VIEW ============ */
+
+:root[data-theme^="precision-"] .form-section {
+	background-color: var(--pt-surface);
+	border: 1px solid var(--pt-border);
+	border-radius: 9px;
+	margin-bottom: 14px;
+}
+
+:root[data-theme^="precision-"] .section-head,
+:root[data-theme^="precision-"] .form-section .section-head {
+	color: var(--pt-heading);
+	font-weight: 600;
+}
+
+/* ============ TABLES ============ */
+
+:root[data-theme^="precision-"] .table thead th {
+	background-color: var(--pt-subtle);
+	color: var(--pt-heading);
+	font-weight: 600;
+}
+
+:root[data-theme^="precision-"] .table tbody tr:hover {
+	background-color: var(--pt-hover);
+}
+
+/* ============ LINKS ============ */
+
+:root[data-theme^="precision-"] a {
+	color: var(--pt-primary-text);
+}
+
+:root[data-theme^="precision-"] a:hover {
+	color: var(--pt-primary-hover);
+}
+
+/* ============ CHECKBOXES ============ */
+
+:root[data-theme^="precision-"] input[type="checkbox"],
+:root[data-theme^="precision-"] input[type="radio"] {
+	accent-color: var(--pt-primary);
+}
+
+/* ============ BADGES ============
+
+   Status pills are left alone. Green, red, orange and grey carry
+   meaning: a document is not "more cancelled" because the theme
+   changed, and recolouring the orange pill to the charcoal accent
+   would make every warning look like a brand element.
+
+   The blue pill is restyled under Corporate Blue only, where it is
+   the brand colour rather than a status. */
+:root[data-theme="precision-blue"] .indicator-pill.blue {
+	background-color: var(--pt-rail-select-bg);
+	color: var(--pt-rail-select-ink);
+}
+
+/* ============ SWITCH THEME PREVIEW ============
+
+   The tile's 10px strip stands in for the chrome; without this it
+   takes --subtle-accent and the tile gives no clue what the theme
+   does. */
+.modal-body .theme-grid [data-theme^="precision-"] .navbar {
+	background-color: var(--pt-rail);
+}
+
+.modal-body .theme-grid [data-theme="precision-charcoal-night"] .background {
+	background-color: var(--pt-bg);
+}
+
+/* Custom properties inherit, so a tile previewing a *different* theme
+   still picks up the active theme's accent from :root -- on Charcoal
+   the Frappe Light and Timeless Night previews come out orange and
+   misrepresent themselves. Nobody hit this with stock Frappe because
+   both its themes use the same --primary-color. */
+.modal-body .theme-grid [data-theme="light"],
+.modal-body .theme-grid [data-theme="dark"] {
+	--primary: var(--gray-900);
+	--primary-color: var(--gray-900);
+	--brand-color: var(--gray-900);
+	--btn-primary: var(--gray-900);
+}
+
+/* ============ SCROLLBAR ============ */
+
+:root[data-theme^="precision-"] ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+:root[data-theme^="precision-"] ::-webkit-scrollbar-thumb {
+	background-color: var(--pt-scroll-thumb);
+	border-radius: 10px;
+}
+
+:root[data-theme^="precision-"] ::-webkit-scrollbar-thumb:hover {
+	background-color: var(--pt-primary);
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+	:root[data-theme^="precision-"] .page-head {
+		padding: 8px;
+	}
+
+	:root[data-theme^="precision-"] .form-section {
+		margin-bottom: 10px;
+	}
+}

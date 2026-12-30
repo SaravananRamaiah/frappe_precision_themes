@@ -1,0 +1,27 @@
+# Keep LF in the working tree, not just in the repository.
+#
+# core.autocrlf is true on the development machine, so without this Git
+# checks these files out with CRLF. They are bind-mounted straight into a
+# Linux container, where CRLF is at best untidy and at worst fatal: a shell
+# script checked out that way fails on `set -euo pipefail` with
+# "invalid option name", because bash reads the trailing \r as part of the
+# word. That cost an outage on this bench already.
+#
+# * text=auto still normalises to LF on commit; the eol=lf is what stops the
+# conversion coming back on checkout.
+* text=auto eol=lf
+
+# Binary: never touch these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.pdf binary
+
+# SVG is text, and is served as-is; keep it LF like everything else.
+*.svg text eol=lf
