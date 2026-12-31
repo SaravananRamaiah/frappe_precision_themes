@@ -213,6 +213,23 @@
 	--code-block-text: #c7c7c7;
 	--shadow-inset: inset 0px -1px 0px var(--pt-border);
 
+	/* Toasts and inline alerts. Their message is --text-color, which is
+	   light here, but the tinted backgrounds stay on the light 50s
+	   unless told otherwise: "No changes in document" came out
+	   near-white on cream. Same values as frappe's dark theme
+	   (desk/dark.scss), including the two error tokens beside them. */
+	--alert-text-danger: var(--red-300);
+	--alert-text-warning: var(--yellow-300);
+	--alert-text-info: var(--blue-300);
+	--alert-text-success: var(--green-300);
+	--alert-bg-danger: var(--red-900);
+	--alert-bg-warning: var(--yellow-900);
+	--alert-bg-info: var(--blue-900);
+	--alert-bg-success: var(--green-900);
+	--error-bg: var(--red-800);
+	--error-border: var(--red-400);
+	--yellow-highlight-color: var(--yellow-700);
+
 	/* The neutral espresso ramps. Frappe paints a fair amount of text
 	   straight from --ink-gray-* rather than --text-color: breadcrumbs
 	   (the current page with !important, breadcrumb.scss:63), card and
