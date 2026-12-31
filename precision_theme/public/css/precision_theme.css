@@ -212,6 +212,48 @@
 	--code-block-bg: #191a1c;
 	--code-block-text: #c7c7c7;
 	--shadow-inset: inset 0px -1px 0px var(--pt-border);
+
+	/* The neutral espresso ramps. Frappe paints a fair amount of text
+	   straight from --ink-gray-* rather than --text-color: breadcrumbs
+	   (the current page with !important, breadcrumb.scss:63), card and
+	   form titles, the Settings dialog, switches. Left on the light
+	   ramp, --ink-gray-9 is #171717 on a #2B2D30 page head, 1.3:1.
+
+	   Ink, surface and outline are flipped together: ink alone would
+	   put light labels on the surfaces that were still light. The
+	   order follows frappe's own [data-theme="dark"] block
+	   (espresso/_colors.scss), re-tinted to this palette. */
+	--ink-white: #1f2022;
+	--ink-gray-1: #313438;
+	--ink-gray-2: #4c4e53;
+	--ink-gray-3: #777777;
+	--ink-gray-4: #8c8c8c; /* 4.2:1 on the surface -- dividers, hints */
+	--ink-gray-5: #a8a8a8; /* 5.8:1 on the surface */
+	--ink-gray-6: #b8b8b8;
+	--ink-gray-7: #c7c7c7;
+	--ink-gray-8: #dcdcdc;
+	--ink-gray-9: #f2f2f2; /* 12.3:1 on the surface */
+
+	--surface-white: #1f2022;
+	--surface-gray-1: #2b2d30;
+	--surface-gray-2: #313438;
+	--surface-gray-3: #3a3d41;
+	--surface-gray-4: #4c4e53;
+	--surface-gray-5: #afafaf;
+	--surface-gray-6: #d4d4d4;
+	--surface-gray-7: #f2f2f2;
+	--surface-menu-bar: var(--pt-rail);
+	--surface-cards: var(--pt-surface);
+	--surface-modal: var(--pt-surface);
+	--surface-selected: #414347;
+
+	--outline-white: #2b2d30;
+	--outline-gray-1: #313438;
+	--outline-gray-2: #414347;
+	--outline-gray-3: #4c4e53;
+	--outline-gray-4: #808080;
+	--outline-gray-5: #ededed;
+	--outline-gray-modals: #414347;
 }
 
 /* ============ GLOBAL ============ */
@@ -233,11 +275,13 @@
    50px collapsed and 220px expanded, and it is dark in all three
    themes -- it is the brand surface, not a light/dark surface.
 
-   Its background comes from --surface-menu-bar, which is deliberately
-   NOT repainted: that token also backs the Settings dialog's left
-   pane, whose labels sit outside this subtree and are dark.
-   Repainting it would make that pane unreadable. The element is
-   restyled instead, which keeps the blast radius on the rail. */
+   Its background comes from --surface-menu-bar, which the two light
+   themes deliberately do NOT repaint: that token also backs the
+   Settings dialog's left pane, whose labels sit outside this subtree
+   and are dark. Repainting it would make that pane unreadable. The
+   element is restyled instead, which keeps the blast radius on the
+   rail. (Charcoal Night does repaint the token, but it flips the ink
+   ramp with it, so that pane's labels turn light too.) */
 
 :root[data-theme^="precision-"] .body-sidebar {
 	background-color: var(--pt-rail);
